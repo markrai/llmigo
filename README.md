@@ -1,6 +1,8 @@
+# LLMigo v1.0
+
 # What is this?
 
-one-shot install scripts for Windows (`install_llm_dev_tooling_winget.ps1`, via `winget`) and Linux (`install_llm_dev_tooling_linux.sh`, via apt/dnf/pacman/apk/brew), plus a short prompt snippet that tells agents which local CLI tools are available.
+LLmigo is one-shot install scripts for Windows (`install_llm_dev_tooling_winget.ps1`, via `winget`) and Linux (`install_llm_dev_tooling_linux.sh`, via apt/dnf/pacman/apk/brew), plus a short prompt snippet that tells agents which local CLI tools are available.
 
 # Why do I need it?
 
@@ -9,7 +11,7 @@ coding agents work more efficiently when they can search, test, and verify with 
 Both installers support tier selection (`--tiers "1, 2"` / `-Tiers '1 2 3'`). Default is all tiers.
 
 
-# Sample prompt preamble
+# Sample prompt preamble (custom preamable will be printed at the end of each run)
 
 ```markdown
 Standard dev CLIs are installed and on PATH. Tier 1 - `git`, `gh`, `rg`, `fd`, `jq`, `pwsh`, `python`, `node`, `npm`, `docker`, `docker compose`, Playwright (`npx playwright`). Tier 2 - `sg`, `yq`, `bat`, `fzf`, `just`, `make`, `pnpm`, `uv`, `ruff`, `shellcheck`, `shfmt`, `actionlint`, `markdownlint`, `curl`, `tree`. Tier 3 (stack-specific, when installed) - `sqlite3`, `go`, `dotnet`, `cargo`, `java`, `golangci-lint`, `staticcheck`, `dlv`. Use whatever is installed for your tier selection to search, inspect, test, and verify - do not guess or assume tools are unavailable.
@@ -65,3 +67,7 @@ Language runtimes and stack-only tools. Install when the project needs them.
 - golangci-lint
 - staticcheck (requires Go)
 - Delve (`dlv`, requires Go)
+
+# License
+
+MIT License. See [LICENSE](LICENSE).
