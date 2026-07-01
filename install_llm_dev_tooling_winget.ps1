@@ -58,6 +58,7 @@ $WingetPackages = @(
     @{ Tier = 2; Id = 'MikeFarah.yq';                    Name = 'yq';                    Binary = 'yq' }
     @{ Tier = 2; Id = 'sharkdp.bat';                     Name = 'bat';                   Binary = 'bat' }
     @{ Tier = 2; Id = 'junegunn.fzf';                    Name = 'fzf';                   Binary = 'fzf' }
+    @{ Tier = 2; Id = 'sharkdp.hyperfine';               Name = 'hyperfine';             Binary = 'hyperfine' }
     @{ Tier = 2; Id = 'Casey.Just';                      Name = 'just';                  Binary = 'just' }
     @{ Tier = 2; Id = 'ezwinports.make';                 Name = 'make (ezwinports)';     Binary = 'make' }
     @{ Tier = 2; Id = 'pnpm.pnpm';                       Name = 'pnpm';                  Binary = 'pnpm' }
@@ -74,6 +75,7 @@ $WingetPackages = @(
     @{ Tier = 3; Id = 'Rustlang.Rust.MSVC';             Name = 'Rust (cargo)';          Binary = 'cargo' }
     @{ Tier = 3; Id = 'Microsoft.OpenJDK.21';            Name = 'Java (OpenJDK)';        Binary = 'java' }
     @{ Tier = 3; Id = 'GolangCI.golangci-lint';          Name = 'golangci-lint';        Binary = 'golangci-lint' }
+    @{ Tier = 3; Id = 'eza-community.eza';               Name = 'eza';                   Binary = 'eza' }
 )
 
 # Windows built-ins - verify only (Tier 2 in the guide)
@@ -132,7 +134,7 @@ function Write-VerificationCommands {
         Write-Host '  npx playwright --version'
     }
     if (Test-TierSelected -Selected $SelectedTiers -Tier 2) {
-        Write-Host '  sg --version; yq --version; curl.exe --version; bat --version; fzf --version'
+        Write-Host '  sg --version; yq --version; curl.exe --version; bat --version; fzf --version; hyperfine --version'
         Write-Host '  just --version; make --version; pnpm --version; uv --version; ruff --version'
         Write-Host '  shellcheck --version; shfmt --version; actionlint --version'
         Write-Host '  markdownlint --version'
@@ -140,7 +142,7 @@ function Write-VerificationCommands {
     if (Test-TierSelected -Selected $SelectedTiers -Tier 3) {
         Write-Host '  sqlite3 --version'
         Write-Host '  go version; dotnet --version; cargo --version; java -version'
-        Write-Host '  golangci-lint --version; staticcheck -version; dlv version'
+        Write-Host '  golangci-lint --version; staticcheck -version; dlv version; eza --version'
     }
 }
 
@@ -173,14 +175,14 @@ function Get-PreambleTools {
         if (Test-PreambleToolOnPath -Tool 'playwright') { $null = $tools.Add('Playwright') }
     }
     if (Test-TierSelected -Selected $SelectedTiers -Tier 2) {
-        foreach ($tool in @('sg', 'yq', 'bat', 'fzf', 'just', 'make', 'pnpm', 'uv', 'ruff', 'shellcheck', 'shfmt', 'actionlint', 'markdownlint')) {
+        foreach ($tool in @('sg', 'yq', 'bat', 'fzf', 'hyperfine', 'just', 'make', 'pnpm', 'uv', 'ruff', 'shellcheck', 'shfmt', 'actionlint', 'markdownlint')) {
             if (Test-PreambleToolOnPath -Tool $tool) { $null = $tools.Add($tool) }
         }
         if (Test-PreambleToolOnPath -Tool 'curl') { $null = $tools.Add('curl.exe') }
         if (Test-PreambleToolOnPath -Tool 'tree') { $null = $tools.Add('tree') }
     }
     if (Test-TierSelected -Selected $SelectedTiers -Tier 3) {
-        foreach ($tool in @('sqlite3', 'go', 'dotnet', 'cargo', 'java', 'golangci-lint', 'staticcheck', 'dlv')) {
+        foreach ($tool in @('sqlite3', 'go', 'dotnet', 'cargo', 'java', 'golangci-lint', 'staticcheck', 'dlv', 'eza')) {
             if (Test-PreambleToolOnPath -Tool $tool) { $null = $tools.Add($tool) }
         }
     }

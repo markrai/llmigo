@@ -46,6 +46,7 @@ readonly -a PACKAGE_ROWS=(
   '2|yq|yq|yq|yq|yq|yq|yq|install_yq'
   '2|bat|bat|bat|bat|bat|bat|bat|'
   '2|fzf|fzf|fzf|fzf|fzf|fzf|fzf|'
+  '2|hyperfine|hyperfine|hyperfine|hyperfine|hyperfine|hyperfine|hyperfine|install_hyperfine'
   '2|just|just|just|just|just|just|just|'
   '2|make|make|build-essential|make|base-devel|build-base|make|'
   '2|pnpm|pnpm|||pnpm|pnpm|pnpm|install_pnpm'
@@ -62,6 +63,7 @@ readonly -a PACKAGE_ROWS=(
   '3|cargo|Rust (cargo)|cargo|cargo|rust|rust|rust|install_rust'
   '3|java|Java (OpenJDK)|openjdk-21-jdk|java-21-openjdk-devel|jdk21-openjdk|openjdk21|openjdk|'
   '3|golangci-lint|golangci-lint|golangci-lint|golangci-lint|golangci-lint|golangci-lint|golangci-lint|install_golangci_lint'
+  '3|eza|eza|eza|eza|eza|eza|eza|install_eza'
 )
 
 readonly -a BUILTIN_ROWS=(
@@ -151,7 +153,7 @@ print_verification_commands() {
     printf '  npx playwright --version\n'
   fi
   if tier_selected 2; then
-    printf '  sg --version; yq --version; curl --version; bat --version; fzf --version\n'
+    printf '  sg --version; yq --version; curl --version; bat --version; fzf --version; hyperfine --version\n'
     printf '  just --version; make --version; pnpm --version; uv --version; ruff --version\n'
     printf '  shellcheck --version; shfmt --version; actionlint --version\n'
     printf '  markdownlint --version\n'
@@ -159,7 +161,7 @@ print_verification_commands() {
   if tier_selected 3; then
     printf '  sqlite3 --version\n'
     printf '  go version; dotnet --version; cargo --version; java -version\n'
-    printf '  golangci-lint --version; staticcheck -version; dlv version\n'
+    printf '  golangci-lint --version; staticcheck -version; dlv version; eza --version\n'
   fi
 }
 
@@ -190,12 +192,12 @@ collect_preamble_tools() {
     preamble_tool_on_path playwright && _out+=('Playwright')
   fi
   if tier_selected 2; then
-    for tool in sg yq bat fzf just make pnpm uv ruff shellcheck shfmt actionlint markdownlint curl tree; do
+    for tool in sg yq bat fzf hyperfine just make pnpm uv ruff shellcheck shfmt actionlint markdownlint curl tree; do
       preamble_tool_on_path "$tool" && _out+=("$tool")
     done
   fi
   if tier_selected 3; then
-    for tool in sqlite3 go dotnet cargo java golangci-lint staticcheck dlv; do
+    for tool in sqlite3 go dotnet cargo java golangci-lint staticcheck dlv eza; do
       preamble_tool_on_path "$tool" && _out+=("$tool")
     done
   fi
@@ -903,6 +905,84 @@ install_shfmt() {
   fi
 
   if command_on_path shfmt; then
+    add_result "$tier" 'Installed' "$name"
+  else
+    add_result "$tier" 'Failed' "$name not found after install"
+  fi
+}
+
+install_eza() {
+  local tier=$1 name=$3
+
+  attempt_pkg_install "$name" "$(pkg_field_for_mgr '' '' eza eza eza eza eza)" || true
+
+  if ! command_on_path eza; then
+    write_step "Tier $tier | GitHub release: $name"
+    local arch asset tmpdir
+    arch=$(uname -m)
+    case "$arch" in
+      x86_64)        asset='eza_x86_64-unknown-linux-gnu.tar.gz' ;;
+      aarch64|arm64) asset='eza_aarch64-unknown-linux-gnu.tar.gz' ;;
+      *)
+        add_result "$tier" 'Failed' "$name (unsupported arch $arch)"
+        return
+        ;;
+    esac
+    tmpdir=$(mktemp -d)
+    mkdir -p "$HOME/.local/bin"
+    if curl -fsSL "https://github.com/eza-community/eza/releases/latest/download/${asset}" -o "$tmpdir/eza.tgz" \
+      && tar -xzf "$tmpdir/eza.tgz" -C "$tmpdir" \
+      && cp "$tmpdir/eza" "$HOME/.local/bin/eza" \
+      && chmod +x "$HOME/.local/bin/eza"; then
+      export PATH="$HOME/.local/bin:$PATH"
+    fi
+    rm -rf "$tmpdir"
+  fi
+
+  if command_on_path eza; then
+    add_result "$tier" 'Installed' "$name"
+  else
+    add_result "$tier" 'Failed' "$name not found after install"
+  fi
+}
+
+install_hyperfine() {
+  local tier=$1 name=$3
+
+  attempt_pkg_install "$name" "$(pkg_field_for_mgr '' '' hyperfine hyperfine hyperfine hyperfine hyperfine)" || true
+
+  if ! command_on_path hyperfine; then
+    write_step "Tier $tier | GitHub release: $name"
+    local arch asset tag tmpdir bin_path
+    arch=$(uname -m)
+    tag=$(curl -fsSL https://api.github.com/repos/sharkdp/hyperfine/releases/latest | jq -r .tag_name)
+    if [[ -z "$tag" || "$tag" == 'null' ]]; then
+      add_result "$tier" 'Failed' "$name (could not resolve release tag)"
+      return
+    fi
+    case "$arch" in
+      x86_64)        asset="hyperfine-${tag}-x86_64-unknown-linux-gnu.tar.gz" ;;
+      aarch64|arm64) asset="hyperfine-${tag}-aarch64-unknown-linux-gnu.tar.gz" ;;
+      *)
+        add_result "$tier" 'Failed' "$name (unsupported arch $arch)"
+        return
+        ;;
+    esac
+    tmpdir=$(mktemp -d)
+    mkdir -p "$HOME/.local/bin"
+    if curl -fsSL "https://github.com/sharkdp/hyperfine/releases/download/${tag}/${asset}" -o "$tmpdir/hyperfine.tgz" \
+      && tar -xzf "$tmpdir/hyperfine.tgz" -C "$tmpdir"; then
+      bin_path=$(find "$tmpdir" -maxdepth 2 -name hyperfine -type f 2>/dev/null | head -n 1)
+      if [[ -n "$bin_path" ]] \
+        && cp "$bin_path" "$HOME/.local/bin/hyperfine" \
+        && chmod +x "$HOME/.local/bin/hyperfine"; then
+        export PATH="$HOME/.local/bin:$PATH"
+      fi
+    fi
+    rm -rf "$tmpdir"
+  fi
+
+  if command_on_path hyperfine; then
     add_result "$tier" 'Installed' "$name"
   else
     add_result "$tier" 'Failed' "$name not found after install"

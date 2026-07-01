@@ -1,4 +1,4 @@
-# LLMigo v1.0
+# LLMigo v1.1
 
 # What is this?
 
@@ -14,7 +14,7 @@ Both installers support tier selection (`--tiers "1, 2"` / `-Tiers '1 2 3'`). De
 # Sample prompt preamble (custom preamable will be printed at the end of each run)
 
 ```markdown
-Standard dev CLIs are installed and on PATH. Tier 1 - `git`, `gh`, `rg`, `fd`, `jq`, `pwsh`, `python`, `node`, `npm`, `docker`, `docker compose`, Playwright (`npx playwright`). Tier 2 - `sg`, `yq`, `bat`, `fzf`, `just`, `make`, `pnpm`, `uv`, `ruff`, `shellcheck`, `shfmt`, `actionlint`, `markdownlint`, `curl`, `tree`. Tier 3 (stack-specific, when installed) - `sqlite3`, `go`, `dotnet`, `cargo`, `java`, `golangci-lint`, `staticcheck`, `dlv`. Use whatever is installed for your tier selection to search, inspect, test, and verify - do not guess or assume tools are unavailable.
+Standard dev CLIs are installed and on PATH. Tier 1 - `git`, `gh`, `rg`, `fd`, `jq`, `pwsh`, `python`, `node`, `npm`, `docker`, `docker compose`, Playwright (`npx playwright`). Tier 2 - `sg`, `yq`, `bat`, `fzf`, `hyperfine`, `just`, `make`, `pnpm`, `uv`, `ruff`, `shellcheck`, `shfmt`, `actionlint`, `markdownlint`, `curl`, `tree`. Tier 3 (stack-specific, when installed) - `sqlite3`, `go`, `dotnet`, `cargo`, `java`, `golangci-lint`, `staticcheck`, `dlv`, `eza`. Use whatever is installed for your tier selection to search, inspect, test, and verify - do not guess or assume tools are unavailable.
 ```
 
 
@@ -43,6 +43,7 @@ High value; depends on repo type or workflow.
 - yq - parse and edit YAML configs and CI files
 - bat - syntax-highlighted file preview for quick inspection
 - fzf - fuzzy-select paths and commands in interactive sessions
+- hyperfine - benchmark commands to compare performance before/after changes
 - just - run project recipes without memorizing long commands
 - make - invoke standard build and test targets from Makefiles
 - pnpm - install Node deps when the repo uses pnpm
@@ -67,6 +68,7 @@ Language runtimes and stack-only tools. Install when the project needs them.
 - golangci-lint - run Go linters to verify changes before commit
 - staticcheck (requires Go) - deep Go static analysis beyond the compiler
 - Delve (`dlv`, requires Go) - debug Go runtime behavior step-by-step
+- eza - modern `ls` with git-aware columns for repo navigation
 
 # License
 
