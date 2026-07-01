@@ -24,49 +24,49 @@ Standard dev CLIs are installed and on PATH. Tier 1 - `git`, `gh`, `rg`, `fd`, `
 
 Install on most dev machines.
 
-- Git (`git`)
-- GitHub CLI (`gh`)
-- ripgrep (`rg`)
-- fd
-- jq
-- PowerShell 7 (`pwsh`)
-- Python
-- Node.js + npm
-- Docker + Docker Compose
-- Playwright browsers (`npx playwright install`)
+- Git - version control
+- GitHub CLI (`gh`) - PRs, issues, and CI checks from the terminal
+- ripgrep (`rg`) - search code by content without reading whole files
+- fd - find files by name faster than recursive listing
+- jq - parse and filter JSON from APIs, configs, and CLI output
+- PowerShell 7 (`pwsh`) - modern shell for cross-platform scripts on Windows
+- Python - run scripts, tests, and tooling across many stacks
+- Node.js + npm - JS/TS tooling, package scripts, and Playwright install
+- Docker + Docker Compose - run reproducible local services and test stacks
+- Playwright browsers (`npx playwright install`) - automate browsers for UI tests and screenshots
 
 ## Tier 2 - High ROI
 
 High value; depends on repo type or workflow.
 
-- ast-grep (`sg`)
-- yq
-- bat
-- fzf
-- just
-- make
-- pnpm
-- uv
-- ruff
-- shellcheck
-- shfmt
-- actionlint
-- markdownlint (`markdownlint-cli`)
-- curl (Windows: verify only)
-- tree (Linux: verify only)
+- ast-grep (`sg`) - search and refactor code by syntax, not just text
+- yq - parse and edit YAML configs and CI files
+- bat - syntax-highlighted file preview for quick inspection
+- fzf - fuzzy-select paths and commands in interactive sessions
+- just - run project recipes without memorizing long commands
+- make - invoke standard build and test targets from Makefiles
+- pnpm - install Node deps when the repo uses pnpm
+- uv - fast Python envs and deps when the repo uses uv
+- ruff - lint and format Python without slow tool chains
+- shellcheck - catch shell script bugs before they break automation
+- shfmt - format shell scripts to a consistent style
+- actionlint - validate GitHub Actions workflows before push
+- markdownlint (`markdownlint-cli`) - lint docs and READMEs for consistency
+- curl (Windows: verify only) - HTTP smoke tests and API probes
+- tree (Linux: verify only) - snapshot directory layout for navigation
 
 ## Tier 3 - Stack-specific
 
 Language runtimes and stack-only tools. Install when the project needs them.
 
-- sqlite3
-- Go (`go`)
-- .NET SDK (`dotnet`)
-- Rust (`cargo`)
-- Java / OpenJDK (`java`)
-- golangci-lint
-- staticcheck (requires Go)
-- Delve (`dlv`, requires Go)
+- sqlite3 - query local SQLite databases to inspect app state
+- Go (`go`) - build, test, and run Go projects natively
+- .NET SDK (`dotnet`) - build, test, and run .NET projects natively
+- Rust (`cargo`) - build, test, and run Rust projects natively
+- Java / OpenJDK (`java`) - build, test, and run JVM projects natively
+- golangci-lint - run Go linters to verify changes before commit
+- staticcheck (requires Go) - deep Go static analysis beyond the compiler
+- Delve (`dlv`, requires Go) - debug Go runtime behavior step-by-step
 
 # License
 
