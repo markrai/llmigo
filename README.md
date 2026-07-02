@@ -1,4 +1,4 @@
-# LLMigo v1.1
+# LLMigo v1.2
 
 # What is this?
 
@@ -14,7 +14,7 @@ Both installers support tier selection (`--tiers "1, 2"` / `-Tiers '1 2 3'`). De
 # Sample prompt preamble (custom preamable will be printed at the end of each run)
 
 ```markdown
-Standard dev CLIs are installed and on PATH. Tier 1 - `git`, `gh`, `rg`, `fd`, `jq`, `pwsh`, `python`, `node`, `npm`, `docker`, `docker compose`, Playwright (`npx playwright`). Tier 2 - `sg`, `yq`, `bat`, `fzf`, `hyperfine`, `just`, `make`, `pnpm`, `uv`, `ruff`, `shellcheck`, `shfmt`, `actionlint`, `markdownlint`, `curl`, `tree`. Tier 3 (stack-specific, when installed) - `sqlite3`, `go`, `dotnet`, `cargo`, `java`, `golangci-lint`, `staticcheck`, `dlv`, `eza`. Use whatever is installed for your tier selection to search, inspect, test, and verify - do not guess or assume tools are unavailable.
+Standard dev CLIs are installed and on PATH. Tier 1 - `git`, `gh`, `rg`, `fd`, `jq`, `pwsh`, `python`, `node`, `npm`, `docker`, `docker compose`, Playwright. Tier 2 - `sg`, `yq`, `bat`, `fzf`, `hyperfine`, `just`, `make`, `pnpm`, `uv`, `ruff`, `shellcheck`, `shfmt`, `actionlint`, `markdownlint`, `curl`, `tree`. Tier 3 (stack-specific, when installed) - `sqlite3`, `go`, `dotnet`, `cargo`, `java`, `golangci-lint`, `staticcheck`, `dlv`, `eza`. Use whatever is installed for your tier selection to search, inspect, test, and verify - do not guess or assume tools are unavailable.
 ```
 
 
@@ -33,7 +33,7 @@ Install on most dev machines.
 - Python - run scripts, tests, and tooling across many stacks
 - Node.js + npm - JS/TS tooling, package scripts, and Playwright install
 - Docker + Docker Compose - run reproducible local services and test stacks
-- Playwright browsers (`npx playwright install`) - automate browsers for UI tests and screenshots
+- Playwright browsers (`npm exec playwright install-deps` / `playwright install` on Linux) - automate browsers for UI tests and screenshots
 
 ## Tier 2 - High ROI
 
@@ -54,7 +54,7 @@ High value; depends on repo type or workflow.
 - actionlint - validate GitHub Actions workflows before push
 - markdownlint (`markdownlint-cli`) - lint docs and READMEs for consistency
 - curl (Windows: verify only) - HTTP smoke tests and API probes
-- tree (Linux: verify only) - snapshot directory layout for navigation
+- tree - snapshot directory layout for navigation
 
 ## Tier 3 - Stack-specific
 
